@@ -1,16 +1,22 @@
-.PHONY: setup data etl dashboard test
+# Override on systems where the interpreter is named differently: make data PYTHON=python
+PYTHON ?= python3
+
+.PHONY: setup data etl dashboard preview test
 
 setup:
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
 data:
-	python data/generate_synthetic.py
+	$(PYTHON) data/generate_synthetic.py
 
 etl:
-	python etl/pipeline.py
+	$(PYTHON) etl/pipeline.py
 
 dashboard:
-	streamlit run dashboard/app.py
+	$(PYTHON) -m streamlit run dashboard/app.py
+
+preview:
+	$(PYTHON) docs/make_preview.py
 
 test:
-	pytest -q
+	$(PYTHON) -m pytest -q
