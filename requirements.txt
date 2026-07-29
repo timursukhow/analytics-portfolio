@@ -3,4 +3,5 @@ pydantic>=2.5
 requests>=2.31
 streamlit>=1.30
 plotly>=5.18
+matplotlib>=3.7
 pytest>=8.0
